@@ -5,3 +5,4 @@ numpy
 pillow
 requests
 streamlit
+huggingface_hub
