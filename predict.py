@@ -1,3 +1,4 @@
+import os
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.image import load_img, img_to_array
 import numpy as np
@@ -5,11 +6,12 @@ import numpy as np
 # --------------------------------------------------
 # Load models (safe for Keras 3.x)
 # --------------------------------------------------
-disease_model = load_model("model1.keras", compile=False)
-breed_model   = load_model("breed_model_clean.keras", compile=False)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+disease_model = load_model(os.path.join(BASE_DIR, "model1.keras"), compile=False)
+breed_model   = load_model(os.path.join(BASE_DIR, "breed_model_clean.keras"), compile=False)
 
-print("✅ Disease model loaded")
-print("✅ Breed model loaded")
+print("Disease model loaded")
+print("Breed model loaded")
 
 # --------------------------------------------------
 # Class labels
@@ -44,7 +46,7 @@ def preprocess(image_path):
 # Disease prediction with healthy fallback
 # --------------------------------------------------
 def predict_disease(image_path):
-    preds = disease_model.predict(preprocess(image_path))[0]
+    preds = disease_model.predict(preprocess(image_path), verbose=0)[0]
 
     DISEASE_THRESHOLD = 0.60  # 60%
 
@@ -72,6 +74,6 @@ def predict_disease(image_path):
 # Breed prediction (unchanged)
 # --------------------------------------------------
 def predict_breed(image_path):
-    preds = breed_model.predict(preprocess(image_path))[0]
+    preds = breed_model.predict(preprocess(image_path), verbose=0)[0]
     idx = np.argmax(preds)
     return breed_classes[idx], float(preds[idx])

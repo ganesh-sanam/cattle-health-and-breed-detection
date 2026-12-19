@@ -25,11 +25,11 @@ if uploaded_file is not None:
         with st.spinner("Predicting..."):
             # Convert image to bytes
             img_bytes = io.BytesIO()
-            image.save(img_bytes, format="JPEG")
+            image.convert("RGB").save(img_bytes, format="JPEG")
             img_bytes = img_bytes.getvalue()
 
             # Send request to Flask
-            files = {"file": img_bytes}
+            files = {"file": ("upload.jpg", img_bytes, "image/jpeg")}
             response = requests.post(API_URL, files=files)
 
             if response.status_code == 200:
