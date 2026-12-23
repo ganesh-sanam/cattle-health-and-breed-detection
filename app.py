@@ -28,7 +28,7 @@ INDEX_HTML = """<!doctype html>
 <body>
   <div class="card">
     <h1>Cattle Breed &amp; Disease Prediction</h1>
-    <p>Upload a cattle image to test <code>breed_model_clean.keras</code> and <code>model1.keras</code>.</p>
+    <p>Upload a cattle image to identify the breed and check for visible diseases (Healthy, Lumpy Skin Disease, or Mastitis).</p>
     <form id="form">
       <input type="file" id="file" accept="image/*" required>
       <img id="preview" alt="Preview">
@@ -116,5 +116,10 @@ def predict():
         "disease_confidence": round(disease_conf * 100, 2)
     })
 
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok"}), 200
+
 if __name__ == "__main__":
-    app.run(debug=False, host="127.0.0.1", port=5000)
+    port = int(os.getenv("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port)

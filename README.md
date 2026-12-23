@@ -1,3 +1,12 @@
+---
+title: Cattle Breed & Disease Predictor
+emoji: 🐄
+colorFrom: blue
+colorTo: green
+sdk: gradio
+app_file: gradio_app.py
+---
+
 # Cattle Health & Breed Detection
 
 ## 1. Problem Statement
