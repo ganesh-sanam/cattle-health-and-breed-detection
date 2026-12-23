@@ -1,6 +1,16 @@
 import gradio as gr
 from predict import predict_breed, predict_disease
 
+# Satisfy Hugging Face ZeroGPU startup check without consuming GPU quota for CPU inference.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_noop():
+        return None
+except ImportError:
+    pass
+
 
 def analyze_cattle(image_path):
     if not image_path:
@@ -28,4 +38,4 @@ demo = gr.Interface(
 )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(ssr_mode=False)
